@@ -95,7 +95,7 @@ public class SetmealServiceImpl implements SetmealService {
             setmealMapper.deleteById(id);
 
 //            删除套餐餐品关系表中的数据
-            setmealDishMapper.deleteBySetmaleId(id);
+            setmealDishMapper.deleteBySetmealId(id);
         });
 
     }
@@ -136,7 +136,7 @@ public class SetmealServiceImpl implements SetmealService {
         Long id = setmealDTO.getId();
 
 //        2.删除套餐和菜品的关联关系
-        setmealDishMapper.deleteBySetmaleId(setmealDTO.getId());
+        setmealDishMapper.deleteBySetmealId(setmealDTO.getId());
 
         List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
         setmealDishes.forEach(setmealDish -> setmealDish.setSetmealId(id));
